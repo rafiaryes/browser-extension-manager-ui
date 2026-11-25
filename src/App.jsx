@@ -1,13 +1,19 @@
-import { useTheme } from "./context/ThemeContext"
+import { Header } from "./components/Header.jsx"
+import { FilterBar } from "./components/FilterBar.jsx"
+import { ExtensionGrid } from "./components/ExtensionGrid.jsx"
 
 function App() {
-  const { theme, toggleTheme } = useTheme()
 
   return (
-    <main className="min-h-screen bg-light-gradient text-neutral-900 font-bold dark:bg-dark-gradient dark:text-neutral-0">
-      <h1>Extension List</h1>
-      <button onClick={toggleTheme}>{theme}</button>
-    </main>
+    <div className="min-h-screen bg-light-gradient text-neutral-900 dark:bg-dark-gradient dark:text-neutral-0">
+      <div className="max-w-6xl mx-auto px-4 py-6">
+        <Header />
+        <main>
+          <FilterBar />
+          <ExtensionGrid />
+        </main>
+      </div>
+    </div>
   )
 }
 

@@ -32,6 +32,6 @@ export function ExtensionProvider({ children }) {
     );
 }
 
-export function useExtensions() {
+export function useExtension() {
     return useContext(ExtensionContext)
 }
