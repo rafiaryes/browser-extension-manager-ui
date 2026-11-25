@@ -1,7 +1,13 @@
 import { createContext, useContext } from "react";
 
-export const ThemeContext = createContext()
+export const ThemeContext = createContext(null)
 
 export function useTheme() {
-    return useContext(ThemeContext)
+    const context = useContext(ThemeContext)
+
+    if (!context) {
+        throw new Error('useTheme must be used within an ThemeProvider')
+    }
+
+    return context
 }
