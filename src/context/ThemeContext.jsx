@@ -1,6 +1,5 @@
-import { createContext, useState, useEffect } from "react";
-
-const ThemeContext = createContext()
+import { useState, useEffect } from "react";
+import { ThemeContext } from './useTheme'
 
 export function ThemeProvider({children}) {
     const [theme, setTheme] = useState('dark')
