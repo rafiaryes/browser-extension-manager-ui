@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useState } from "react";
 import initial from "../data/data.json"
 
 const ExtensionContext = createContext()
@@ -30,8 +30,4 @@ export function ExtensionProvider({ children }) {
             {children}
         </ExtensionContext.Provider>
     );
-}
-
-export function useExtension() {
-    return useContext(ExtensionContext)
 }

@@ -1,4 +1,4 @@
-import { useExtension } from "../context/ExtensionContext";
+import { useExtension } from "../context/useExtension";
 import { ExtensionCard } from "./ExtensionCard";
 
 export function ExtensionGrid() {

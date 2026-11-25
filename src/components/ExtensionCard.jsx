@@ -1,4 +1,4 @@
-import { useExtension } from "../context/ExtensionContext";
+import { useExtension } from "../context/useExtension";
 
 export function ExtensionCard({ extension }) {
     const { toggleExtension, removeExtension } = useExtension()

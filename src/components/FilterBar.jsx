@@ -1,4 +1,4 @@
-import { useExtension } from '../context/ExtensionContext.jsx'
+import { useExtension } from '../context/useExtension'
 
 const filters = ['all', 'active', 'inactive']
 
@@ -7,7 +7,7 @@ export function FilterBar() {
 
     return (
         <section className='flex flex-col items-center gap-4 md:flex-row md:justify-between mt-10 mb-8'>
-            <h1 className='text-3xl font-bold tracking-tight'>Extension List</h1>
+            <h1 className='text-3xl font-bold tracking-tight'>Extensions List</h1>
             <div className="flex items-center gap-3">
                 {filters.map((item) => {
                     const isSelected = filter === item
