@@ -1,6 +1,7 @@
 import { useExtension } from '../context/useExtension'
+import type { FilterType } from '../types'
 
-const filters = ['all', 'active', 'inactive']
+const filters: FilterType[] = ['all', 'active', 'inactive']
 
 export function FilterBar() {
     const { filter, setFilter } = useExtension()

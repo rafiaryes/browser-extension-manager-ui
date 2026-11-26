@@ -1,12 +1,17 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import initial from "../data/data.json"
 import { ExtensionContext } from "./useExtension";
+import type { Extension, FilterType } from "../types";
 
-export function ExtensionProvider({ children }) {
-    const [extension, setExtension] = useState(initial);
-    const [filter, setFilter] = useState('all')
+interface ExtensionProviderProps {
+    children: ReactNode
+}
 
-    const toggleExtension = (name) => {
+export function ExtensionProvider({ children }: ExtensionProviderProps) {
+    const [extension, setExtension] = useState<Extension[]>(initial);
+    const [filter, setFilter] = useState<FilterType>('all')
+
+    const toggleExtension = (name: string) => {
         setExtension((prev) =>
             prev.map((item) =>
                 item.name === name ? { ...item, isActive: !item.isActive } : item
@@ -14,7 +19,7 @@ export function ExtensionProvider({ children }) {
         )
     }
 
-    const removeExtension = (name) => {
+    const removeExtension = (name: string) => {
         setExtension((prev) => prev.filter((item) => item.name !== name))
     }
 

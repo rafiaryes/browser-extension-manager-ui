@@ -1,6 +1,6 @@
-import { Header } from "./components/Header.jsx"
-import { FilterBar } from "./components/FilterBar.jsx"
-import { ExtensionGrid } from "./components/ExtensionGrid.jsx"
+import { Header } from "./components/Header"
+import { FilterBar } from "./components/FilterBar"
+import { ExtensionGrid } from "./components/ExtensionGrid"
 
 function App() {
 

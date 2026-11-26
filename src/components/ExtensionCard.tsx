@@ -1,6 +1,11 @@
 import { useExtension } from "../context/useExtension";
+import type { Extension } from "../types";
 
-export function ExtensionCard({ extension }) {
+interface ExtensionCardProps {
+    extension: Extension
+}
+
+export function ExtensionCard({ extension }: ExtensionCardProps) {
     const { toggleExtension, removeExtension } = useExtension()
 
     return (
