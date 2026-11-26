@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.21.1",
     "primeicons": "^8.0.2",
     "primereact": "^10.9.9",
     "react": "^19.3.1",

@@ -7,6 +7,8 @@ export interface ExtensionContextType {
     setFilter: (filter: FilterType) => void
     toggleExtension: (name: string) => void
     removeExtension: (name: string) => void
+    selectedExtension: Extension | null
+    selectExtension: (id: number | null) => void
 }
 
 export const ExtensionContext = createContext<ExtensionContextType | null>(null)

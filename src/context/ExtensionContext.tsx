@@ -8,8 +8,9 @@ interface ExtensionProviderProps {
 }
 
 export function ExtensionProvider({ children }: ExtensionProviderProps) {
-    const [extension, setExtension] = useState<Extension[]>(initial);
+    const [extension, setExtension] = useState<Extension[]>(() => initial.map((item, index) => ({...item, id: index + 1})));
     const [filter, setFilter] = useState<FilterType>('all')
+    const [selectedExtensionId, setSelectedExtensionId] = useState<number | null>(null)
 
     const toggleExtension = (name: string) => {
         setExtension((prev) =>
@@ -29,8 +30,12 @@ export function ExtensionProvider({ children }: ExtensionProviderProps) {
         return true
     })
 
+    const selectedExtension = extension.find((item) => item.id === selectedExtensionId) ?? null
+    
+    const selectExtension = (id: number | null) => setSelectedExtensionId(id)
+
     return (
-        <ExtensionContext.Provider value={{ filteredExtensions, filter, setFilter, toggleExtension,removeExtension }}>
+        <ExtensionContext.Provider value={{ filteredExtensions, filter, setFilter, toggleExtension, removeExtension, selectedExtension, selectExtension }}>
             {children}
         </ExtensionContext.Provider>
     );
