@@ -7,13 +7,16 @@ import App from './App'
 import { ThemeProvider } from './context/ThemeContext'
 import { ExtensionProvider } from './context/ExtensionContext'
 import { PrimeReactProvider } from 'primereact/api'
+import { BrowserRouter } from 'react-router'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <PrimeReactProvider>
       <ThemeProvider>
         <ExtensionProvider>
+          <BrowserRouter>
           <App />
+          </BrowserRouter>
         </ExtensionProvider>
       </ThemeProvider>
     </PrimeReactProvider>

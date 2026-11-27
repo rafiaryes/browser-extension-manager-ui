@@ -2,13 +2,14 @@ import { useState } from "react";
 import { ConfirmModal } from "./ConfirmModal";
 import { useExtension } from "../context/useExtension";
 import type { Extension } from "../types";
+import { Link } from "react-router";
 
 interface ExtensionCardProps {
     extension: Extension
 }
 
 export function ExtensionCard({ extension }: ExtensionCardProps) {
-    const { toggleExtension, removeExtension, selectExtension } = useExtension()
+    const { toggleExtension, removeExtension } = useExtension()
 
     const [pendingAction, setPendingAction] = useState<'remove' | 'deactivate' | null>(null)
 
@@ -32,13 +33,13 @@ export function ExtensionCard({ extension }: ExtensionCardProps) {
     return (
         <>
             <article className="flex flex-col justify-between gap-10 p-5 rounded-2xl bg-neutral-0 border border-neutral-200 shadow-xs dark:bg-neutral-800 dark:border-neutral-700">
-                <button type="button" onClick={() => selectExtension(extension.id)} className="flex items-start gap-4 text-left cursor-pointer group rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
+                <Link to={`extensions/${extension.id}`} className="flex items-start gap-4 text-left cursor-pointer group rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
                     <img src={extension.logo} alt={`${extension.name} logo`} className="w-14 h-14 shrink-0" />
                     <div>
                         <h2 className="text-xl font-bold mb-1.5 group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors">{extension.name}</h2>
                         <p className="text-base text-neutral-600 dark:text-neutral-300 leading-snug">{extension.description}</p>
                     </div>
-                </button>
+                </Link>
                 <div className="flex items-center justify-between">
                     <button type="button"
                         onClick={() => setPendingAction('remove')}
