@@ -17,3 +17,5 @@ export interface Comment {
 export type FilterType = 'all' | 'active' | 'inactive'
 
 export type Theme = 'light' | 'dark'
+
+export type NewComment = Omit<Comment, 'id' | 'postId'>

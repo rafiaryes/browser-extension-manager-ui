@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
-import type { Comment, Extension } from "../types"
-import { getExtensionComments } from "../services/api"
+import type { Comment, Extension, NewComment } from "../types"
+import { getExtensionComments, createExtensionComment } from "../services/api"
+import { CommentForm } from "./CommentForm"
 
 interface ExtensionDetailProps { extension: Extension; onBack: () => void }
 
@@ -36,6 +37,11 @@ export function ExtensionDetail({ extension, onBack }: ExtensionDetailProps) {
         }
     }, [extension.id])
 
+    const handleAddComment = async (payload: NewComment) => {
+        const created = await createExtensionComment(extension.id, payload)
+        setComments((prev) => [{ ...created, id: Date.now() }, ...prev])
+    }
+
     return (
         <section className="mt-8 pb-12">
             <button type="button" onClick={onBack} className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full text-sm font-medium border border-neutral-300 bg-neutral-0 cursor-pointer transition-colors hover:bg-neutral-100 dark:bg-neutral-800 dark:border-neutral-600 dark:hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">
@@ -63,6 +69,7 @@ export function ExtensionDetail({ extension, onBack }: ExtensionDetailProps) {
             </article>
             <div>
                 <h2 className="text-xl font-bold mb-4">Comments ({comments.length})</h2>
+                <CommentForm onAddComment={handleAddComment} />
 
                 {loading && (
                     <div className="flex items-center gap-3 text-neutral-600 dark:text-neutral-300 py-8">
