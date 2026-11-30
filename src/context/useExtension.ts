@@ -5,9 +5,11 @@ export interface ExtensionContextType {
     filteredExtensions: Extension[]
     filter: FilterType
     setFilter: (filter: FilterType) => void
-    toggleExtension: (name: string) => void
-    removeExtension: (name: string) => void
+    toggleExtension: (id: number) => Promise<void>
+    removeExtension: (id: number) => Promise<void>
     getExtensionById: (id: number) => Extension | undefined
+    loading: boolean
+    error: string | null
 }
 
 export const ExtensionContext = createContext<ExtensionContextType | null>(null)

@@ -39,7 +39,7 @@ export function ExtensionDetail({ extension, onBack }: ExtensionDetailProps) {
 
     const handleAddComment = async (payload: NewComment) => {
         const created = await createExtensionComment(extension.id, payload)
-        setComments((prev) => [{ ...created, id: Date.now() }, ...prev])
+        setComments((prev) => [created, ...prev])
     }
 
     return (
@@ -83,15 +83,21 @@ export function ExtensionDetail({ extension, onBack }: ExtensionDetailProps) {
                 )}
 
                 {!loading && !error && (
-                    <div className="flex flex-col gap-4">
-                        {comments.map((comment) => (
-                            <article key={comment.id} className="p-5 rounded-2xl bg-neutral-0 border border-neutral-200 shadow-xs dark:bg-neutral-800 dark:border-neutral-700">
-                                <h3 className="font-bold text-base mb-1">{comment.name}</h3>
-                                <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-2">{comment.email}</p>
-                                <p className="text-base text-neutral-700 dark:text-neutral-200">{comment.body}</p>
-                            </article>
-                        ))}
-                    </div>
+                    comments.length === 0 ? (
+                        <p className="text-neutral-600 dark:text-neutral-300 py-4">
+                            No comments yet. Be the first to comment!
+                        </p>
+                    ) : (
+                        <div className="flex flex-col gap-4">
+                            {comments.map((comment) => (
+                                <article key={comment.id} className="p-5 rounded-2xl bg-neutral-0 border border-neutral-200 shadow-xs dark:bg-neutral-800 dark:border-neutral-700">
+                                    <h3 className="font-bold text-base mb-1">{comment.name}</h3>
+                                    <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-2">{comment.email}</p>
+                                    <p className="text-base text-neutral-700 dark:text-neutral-200">{comment.body}</p>
+                                </article>
+                            ))}
+                        </div>
+                    )
                 )}
             </div>
         </section>

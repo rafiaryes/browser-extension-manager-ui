@@ -5,9 +5,24 @@ import { ExtensionDetail } from "../components/ExtensionDetail"
 export function ExtensionDetailPage() {
     const { id } = useParams()
     const navigate = useNavigate()
-    const { getExtensionById } = useExtension()
+    const { getExtensionById, loading, error } = useExtension()
 
     const extension = getExtensionById(Number(id))
+
+    if (loading) {
+        return (
+            <div className="flex items-center justify-center gap-3 text-neutral-600 dark:text-neutral-300 py-12">
+                <i className="pi pi-spin pi-spinner text-xl" aria-hidden="true" />
+                <span>Loading extension...</span>
+            </div>
+        )
+    }
+
+    if (error) {
+        return (
+            <p className="text-center text-red-700 dark:text-red-400 py-12">{error}</p>
+        )
+    }
 
     if (!extension) {
         return (

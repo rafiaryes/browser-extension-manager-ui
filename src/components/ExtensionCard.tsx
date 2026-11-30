@@ -17,15 +17,15 @@ export function ExtensionCard({ extension }: ExtensionCardProps) {
         if (extension.isActive) {
             setPendingAction('deactivate')
         } else {
-            toggleExtension(extension.name)
+            toggleExtension(extension.id)
         }
     }
 
     const handleConfirm = () => {
         if (pendingAction === 'remove') {
-            removeExtension(extension.name)
+            removeExtension(extension.id)
         } else if (pendingAction === 'deactivate') {
-            toggleExtension(extension.name)
+            toggleExtension(extension.id)
         }
         setPendingAction(null)
     }
